@@ -104,3 +104,7 @@ Use a short, non-sensitive Spanish-language video that you have permission to do
 ## Privacy and usage boundaries
 
 Use only media you are authorized to process. Although transcription runs locally, downloading media contacts the remote source. The application accepts HTTPS TikTok URLs but does not constrain redirects or all possible downloader network activity. It has no authentication; keep it on localhost and avoid confidential URLs.
+
+## Community and contributions
+
+Try the workflow with a video you are authorized to process. Share reproducible installation or transcription issues, without including private media or URLs. Open a GitHub issue with relevant versions, expected behavior and reproducible steps, where applicable. If this repository is useful to your work, consider starring it.
