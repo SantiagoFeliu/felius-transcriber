@@ -1,0 +1,21 @@
+name: Resolve dependency candidate
+on:
+  push:
+    branches: [security/python-dependencies]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - run: |
+          grep -Ev '^(nvidia-|cuda-|triton==)' requirements.txt > /tmp/requirements-input.txt
+          python -m pip install --dry-run --ignore-installed --report /tmp/resolution.json -r /tmp/requirements-input.txt
+          python -c 'import json; print("\\n".join(sorted(x["metadata"]["name"]+"=="+x["metadata"]["version"] for x in json.load(open("/tmp/resolution.json"))["install"])))'
